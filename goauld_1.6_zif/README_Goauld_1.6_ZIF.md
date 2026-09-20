@@ -1,5 +1,7 @@
 # MSX Goa'uld 1.6-ZIF — Fusión Goauld 1.5 + goauldext
 
+Diseño previo, superado por la 1.7-DUAL (ver el README de la raíz del repositorio). Nunca se fabricó; su CPL no está ajustado a la convención de rotación de JLCPCB.
+
 Placa Goa'uld SD (Tang Nano 20K) modificada: se elimina el conector DIP-40 de pines
 y se integra en la **cara inferior** un conector **ZIF FFC 40p 0.5mm (Molex 54104-4033, LCSC C564070)**,
 100% compatible con la placa de extensión de leomanes ([goauldext](https://github.com/leomanes/goauldext)).
@@ -17,7 +19,7 @@ zócalo del Z80 del MSX.
 ## Cambios respecto a la 1.5
 
 - **J1**: DIP-40 eliminado → footprint ZIF Molex 54104-4033 (LCSC C564070) en B.Cu (cable sale por el borde izquierdo).
-- **Placa ensanchada 9.2mm** por la izquierda (nueva anchura 35.9 × 55.2mm) para alojar el ZIF,
+- **Placa ensanchada 9.2mm** por la izquierda (nueva anchura 35.9 × 55.3mm) para alojar el ZIF,
   el abanico de rutado, 2 pads de alimentación directa y 2 taladros de montaje M2.5 (Ø2.7mm).
 - 38 señales del Z80 re-rutadas del ZIF a los level-shifters por F.Cu/In1/B.Cu (la zona GND de In2 se conserva).
 - Pads **+5V (VCC) y GND** junto al borde izquierdo (THT Ø1.9/1.1mm): se recomienda alimentar
@@ -25,7 +27,9 @@ zócalo del Z80 del MSX.
 - Los 2 anclajes metálicos del ZIF van conectados a GND (sin jumpers: en esta placa la orientación es fija).
 - Pines Z80 17 (NMI) y 25 (BUSRQ): sin conexión (igual que en la 1.5 original).
 
-## Mapeo del ZIF (equivalente a "orientación A" de goauldext)
+## Mapeo del ZIF
+
+Con el cable de extremos invertidos, el pin 1 del Z80 cae en la letra **B** de la goauldext: así se validó la 1.7-DUAL, que lleva este mismo conector en la misma posición y capa.
 
 La numeración de pads del footprint = número de pin Z80 (el esquemático no cambia).
 Posición física del contacto k (desde el punto de pin-1 serigrafiado):
@@ -45,17 +49,17 @@ Posición física del contacto k (desde el punto de pin-1 serigrafiado):
 
 ## Instalación
 
-1. Placa goauldext en el zócalo del Z80, **ZIF hacia arriba**. Prueba primero con la letra **A**
-   (pin 1 del Z80 en A, JP1 IZQ+CENTRO, JP3 IZQ+CENTRO).
+1. Placa goauldext en el zócalo del Z80, **ZIF hacia arriba**. Prueba primero con la letra **B**
+   (pin 1 del Z80 en B, JP3 CENTRO+DCHA), la orientación validada con la 1.7-DUAL.
 2. Cable FFC 40p 0.5mm extremos invertidos entre ambas placas.
 3. **Antes de dar tensión** (test de leomanes): continuidad entre pin 11 del zócalo Z80 (+5V)
    y el pad +5V de esta placa, y entre pin 29 (GND) y el pad GND.
-   *Si no hay continuidad, gira la placa goauldext a la orientación B (JP3 CENTRO+DCHA) y repite.*
+   *Si no hay continuidad, gira la placa goauldext a la orientación A (JP1 IZQ+CENTRO, JP3 IZQ+CENTRO) y repite.*
 4. Alimenta el Tang Nano por los pads +5V/GND directos.
 
 ## Fabricación
 
-- 4 capas (F.Cu / In1.Cu / In2.Cu=GND / B.Cu), 35.9 × 55.2mm.
+- 4 capas (F.Cu / In1.Cu / In2.Cu=GND / B.Cu), 35.9 × 55.3mm.
 - Reglas usadas: pista mín. 0.15mm (señales nuevas 0.2mm), clearance mín. 0.089mm (3.5mil),
   vías 0.5/0.25 y 0.6/0.3. Compatible con el servicio estándar de 4 capas de JLCPCB.
 - **DRC: 0 errores, 0 nets sin conectar** (quedan avisos cosméticos: serigrafía sobre cobre

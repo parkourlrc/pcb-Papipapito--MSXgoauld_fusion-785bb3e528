@@ -1,5 +1,3 @@
-# esqueleto de pruebas descartado (retrofit DIP con 646 errores)
-goauld16_dual/
 # KiCad: temporales y copias de seguridad
 **/*-backups/
 **/*.kicad_pcb-bak
@@ -10,16 +8,11 @@ goauld16_dual/
 **/*.kicad_prl
 **/fp-info-cache
 **/*_drc_violations.json
-# freerouting / logs
-**/fr*_log.txt
-**/*.log
-__pycache__/
-*.pyc
-# base de datos de ruvector/ruflo (herramienta, no proyecto)
-**/ruvector.db
-# gerbers de terceros (goauldext de leomanes, sin licencia publicada): solo en local
+
+# ficheros de trabajo de las herramientas de rutado y pruebas (solo en local)
 goauldext/
-# ficheros de trabajo de las herramientas (routers propios, estados, pruebas): solo en local
+goauld16_dual/
+logs/
 **/*.py
 **/*.json
 **/*.dsn
@@ -27,12 +20,12 @@ goauldext/
 **/*.pkl
 **/*.prebak
 **/*.flag
-**/layers.png
+**/*.log
+**/*.db
+**/*.txt
 **/*_state*.png
+**/layers.png
 **/l15_zone.png
-**/loadtest_out.txt
-**/lt2.txt
+**/*test*.kicad_pcb
 **/CLAUDE.md
-**/ziwbymRV
-**/bisect_test.kicad_pcb
-**/test_noappend.kicad_pcb
+__pycache__/
