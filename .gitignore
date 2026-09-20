@@ -1,0 +1,17 @@
+# esqueleto de pruebas descartado (retrofit DIP con 646 errores)
+goauld16_dual/
+# KiCad: temporales y copias de seguridad
+**/*-backups/
+**/*.kicad_pcb-bak
+**/*.kicad_sch-bak
+**/*.bak
+**/_autosave-*
+**/*.lck
+**/*.kicad_prl
+**/fp-info-cache
+**/*_drc_violations.json
+# freerouting / logs
+**/fr*_log.txt
+**/*.log
+__pycache__/
+*.pyc
