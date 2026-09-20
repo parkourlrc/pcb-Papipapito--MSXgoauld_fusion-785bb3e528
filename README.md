@@ -1,0 +1,41 @@
+# MSXgoauld_fusion
+
+Variantes de la placa **MSX Goa'uld SD** (Tang Nano 20K, diseño de [jabadiagm](https://github.com/jabadiagm/MSXgoauldSD_tn20k)) con un conector **ZIF FFC de 40 vías y 0,5 mm** para poder instalar la Goa'uld fuera del zócalo del Z80, unida por cable plano a la extensión [goauldext](https://github.com/leomanes/goauldext) de leomanes.
+
+## Versiones
+
+| Carpeta | Versión | Tamaño | Conexión al MSX | Estado |
+|---|---|---|---|---|
+| `goauld_1.5_original` | 1.5 SMD de jabadiagm, sin cambios | 26,7 × 55,3 mm | pines DIP-40 | referencia |
+| `goauld_1.6_zif` | 1.6-ZIF | 35,9 × 55,3 mm | solo ZIF (ala izquierda) | diseño previo, superado por la 1.7 |
+| `goauld_1.7_dual` | 1.7-DUAL y 1.7b | 35,9 × 61,8 mm | DIP-40 y ZIF (ala izquierda) | 1.7 fabricada (sep 2026); 1.7b corrige sus dos defectos, sin fabricar |
+| `goauld_1.8_norte` | 1.8N | 32,1 × 66,1 mm | DIP-40 y ZIF horizontal en el lado del USB-C | propuesta, sin fabricar |
+| `goauld_1.8_sur` | 1.8S | 34,1 × 68,8 mm | DIP-40 y ZIF horizontal en el lado del HDMI | propuesta, sin fabricar |
+
+**Defectos de la 1.7 fabricada** (corregidos en 1.7b y 1.8):
+- El contacto GND del ZIF (pin 29) quedó en una isla del plano de masa: por el cable llega +5 V pero no GND. Arreglo en la placa: un hilo desde la vía del contacto 29 (cara superior, ala izquierda) al pad GND.
+- El diodo D1 (MBR130) pierde unos 0,47 V, y el Tang se queda en 4,2 V con el firmware 0.94. En 1.7b y 1.8 se sustituye por un diodo ideal LM66100DCKR (LCSC C2869734) con 1 µF en la entrada.
+
+Cada carpeta lleva el proyecto KiCad 10, `Goauld_<versión>_gerbers.zip`, la BOM y el CPL para el montaje de JLCPCB (4 capas) y renders de las dos caras. Las huellas van embebidas en los ficheros de KiCad; las bibliotecas locales `Mis_huellas` y `GoauldExt` no se incluyen.
+
+## Conexión por cable
+
+1. goauldext en el zócalo del Z80 con el ZIF hacia arriba.
+2. Cable FFC 40 vías, paso 0,5 mm, **extremos invertidos (tipo B)**, 20 cm como máximo.
+3. El conector de la Goa'uld va en la cara inferior. En la 1.7 el pin 1 del Z80 cae en la letra **B** de la goauldext (JP3 CENTRO+DCHA); las 1.8 llevan el mismo conector girado en el plano, así que la configuración es la misma.
+4. **Antes de dar corriente**: continuidad entre el pin 11 del zócalo (+5 V) y el pin 11 de la Goa'uld, y entre el pin 29 (GND) y el pin 29. Si falla, gira la goauldext a la otra orientación y repite.
+5. En modo cable conviene alimentar el Tang por los pads +5V/GND (J3 en las 1.8) con un cable directo desde la fuente del MSX.
+
+Los contactos 17 (NMI) y 25 (BUSRQ) van sin conexión, como en la 1.5.
+
+## Montaje en JLCPCB
+
+Los CPL siguen la convención de rotación de JLCPCB para los TSSOP (U1 a U5). Revisa en la previsualización de JLCPCB la orientación del ZIF (J2), del LM66100 (U7) y de los integrados antes de confirmar el pedido.
+
+## Créditos y licencia
+
+- Diseño base: [MSXgoauldSD_tn20k](https://github.com/jabadiagm/MSXgoauldSD_tn20k) de jabadiagm, GPL-3.0. Este repositorio es un trabajo derivado y se publica bajo la misma licencia (ver `LICENSE`).
+- Extensión goauldext y su mapeo de orientaciones: [leomanes](https://github.com/leomanes/goauldext). Sus gerbers no se incluyen aquí; descárgalos de su repositorio.
+- Conector: Molex 54104-4033 (LCSC C564070), contacto superior; el 54104-4031 es equivalente.
+
+Estas placas se conectan a un MSX real: una orientación incorrecta del cable o de la goauldext puede dañar el MSX o el Tang Nano. Úsalas bajo tu responsabilidad.

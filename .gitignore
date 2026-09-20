@@ -17,3 +17,22 @@ __pycache__/
 *.pyc
 # base de datos de ruvector/ruflo (herramienta, no proyecto)
 **/ruvector.db
+# gerbers de terceros (goauldext de leomanes, sin licencia publicada): solo en local
+goauldext/
+# ficheros de trabajo de las herramientas (routers propios, estados, pruebas): solo en local
+**/*.py
+**/*.json
+**/*.dsn
+**/*.ses
+**/*.pkl
+**/*.prebak
+**/*.flag
+**/layers.png
+**/*_state*.png
+**/l15_zone.png
+**/loadtest_out.txt
+**/lt2.txt
+**/CLAUDE.md
+**/ziwbymRV
+**/bisect_test.kicad_pcb
+**/test_noappend.kicad_pcb
