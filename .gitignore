@@ -15,3 +15,5 @@ goauld16_dual/
 **/*.log
 __pycache__/
 *.pyc
+# base de datos de ruvector/ruflo (herramienta, no proyecto)
+**/ruvector.db
