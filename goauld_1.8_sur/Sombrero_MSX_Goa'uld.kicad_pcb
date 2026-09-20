@@ -6963,7 +6963,7 @@
 		(uuid "b2781ff6-9941-4ebf-a760-7c9709cdb8a6")
 	)
 	(gr_text "MSX Goa'uld 1.8S"
-		(at 147.33 71 0)
+		(at 142.33 71 0)
 		(layer "F.SilkS")
 		(uuid "7cb07001-87ac-4224-8891-cb0a561113da")
 		(effects
