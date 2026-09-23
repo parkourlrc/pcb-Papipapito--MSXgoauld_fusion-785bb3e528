@@ -32,7 +32,9 @@ Los contactos 17 (NMI) y 25 (BUSRQ) no llegan al Tang, como en la 1.5: en la 1.7
 
 ## Montaje en JLCPCB
 
-Los CPL de 1.7, 1.7b y 1.8 siguen la convención de rotación de JLCPCB para los TSSOP (U1 a U5), validada con la 1.7 fabricada; el de la 1.6 no está ajustado. Revisa en la previsualización de JLCPCB la orientación del ZIF (J1 en la 1.6, J2 en 1.7 y 1.8), del LM66100 (U7) y de los integrados antes de confirmar el pedido.
+Todas las piezas van en la cara inferior. Los CPL usan la regla de JLCPCB para esa cara, la misma que los plugins kicad-jlcpcb-tools y Fabrication Toolkit: rotación = 180 − rotación en KiCad + corrección del encapsulado. Las correcciones se contrastaron con la previsualización de JLCPCB de la 1.8N: 270 para los TSSOP, 90 para los arrays de resistencias, 270 para el LM66100 en SC-70 (la base de datos de los plugins dice 180 y sale girado) y 270 para el ZIF, cuyo origen va 1,43 mm por detrás de la fila de contactos.
+
+En la previsualización, el punto de pin 1 del ZIF sale en el extremo contrario al punto de serigrafía. Es correcto: el conector es simétrico y lo que importa es que las patas queden sobre la fila de pads. Revisa de todos modos la previsualización antes de confirmar el pedido.
 
 ## Créditos y licencia
 

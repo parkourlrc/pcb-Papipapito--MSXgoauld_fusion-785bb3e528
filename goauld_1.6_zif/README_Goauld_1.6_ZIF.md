@@ -1,6 +1,6 @@
 # MSX Goa'uld 1.6-ZIF — Fusión Goauld 1.5 + goauldext
 
-Diseño previo, superado por la 1.7-DUAL (ver el README de la raíz del repositorio). Nunca se fabricó; su CPL no está ajustado a la convención de rotación de JLCPCB.
+Diseño previo, superado por la 1.7-DUAL (ver el README de la raíz del repositorio). Nunca se fabricó.
 
 Placa Goa'uld SD (Tang Nano 20K) modificada: se elimina el conector DIP-40 de pines
 y se integra en la **cara inferior** un conector **ZIF FFC 40p 0.5mm (Molex 54104-4033, LCSC C564070)**,
