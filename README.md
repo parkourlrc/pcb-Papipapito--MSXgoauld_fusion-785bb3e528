@@ -6,8 +6,7 @@ Variantes de la placa **MSX Goa'uld SD** (Tang Nano 20K, diseño de [jabadiagm](
 
 | Carpeta | Versión | Tamaño | Conexión al MSX | Estado |
 |---|---|---|---|---|
-| `goauld_1.5_original` | 1.5 SMD de jabadiagm, sin cambios | 26,7 × 55,3 mm | pines DIP-40 | referencia |
-| `goauld_1.6_zif` | 1.6-ZIF | 35,9 × 55,3 mm | solo ZIF (ala izquierda) | diseño previo, superado por la 1.7 |
+| `goauld_1.5_original` | 1.5 SMD de jabadiagm, sin cambios ([repositorio original](https://github.com/jabadiagm/MSXgoauldSD_tn20k/tree/main/kicad/v1_smd)) | 26,7 × 55,3 mm | pines DIP-40 | referencia |
 | `goauld_1.7_dual` | 1.7-DUAL y 1.7b | 35,9 × 61,8 mm | DIP-40 y ZIF (ala izquierda) | 1.7 fabricada (sep 2026); 1.7b corrige sus dos defectos, sin fabricar |
 | `goauld_1.8_norte` | 1.8N | 32,0 × 66,0 mm | DIP-40 y ZIF horizontal en el lado del USB-C | propuesta, sin fabricar |
 | `goauld_1.8_sur` | 1.8S | 34,0 × 68,7 mm | DIP-40 y ZIF horizontal en el lado del HDMI | propuesta, sin fabricar |
@@ -18,7 +17,7 @@ Variantes de la placa **MSX Goa'uld SD** (Tang Nano 20K, diseño de [jabadiagm](
 
 **Consecuencia del diodo ideal** (aviso de jabadiagm): los 74HC reciben las señales del Tang a 3,3 V, y con 4,7-4,9 V de alimentación su nivel alto mínimo pasa de 3,3 V. Por eso en 1.7b y 1.8 U1 y U2 son SN74HCT373PWR (C240801) y U5 es SN74HCT245PWR (C6779), con entradas TTL. U5 va también en HCT para que MREQ, RD y WR no se adelanten respecto a la dirección; el 74AHCT373 no tiene stock en JLCPCB. Además R1, el pull-up de un pin del Tang que no tolera 5 V, va a 3,3 V en lugar de a 5 V.
 
-Las carpetas 1.6 a 1.8 llevan el proyecto KiCad (placa en formato KiCad 10, esquema en formato KiCad 6), el zip de gerbers, la BOM y el CPL para el montaje de JLCPCB (4 capas) y renders de las dos caras (en la 1.7, solo de la 1.7b). La 1.5 es el proyecto original de jabadiagm en KiCad 6, sin salidas de fabricación; solo se le han añadido los renders. En `goauld_1.7_dual` el proyecto KiCad está en el estado 1.7b; la 1.7 tal como se fabricó queda en `gerbers/`, en `Goauld_1.7_DUAL_gerbers.zip` y en su BOM y CPL.
+Las carpetas 1.7 y 1.8 llevan el proyecto KiCad (placa en formato KiCad 10, esquema en formato KiCad 6), el zip de gerbers, la BOM y el CPL para el montaje de JLCPCB (4 capas) y renders de las dos caras (en la 1.7, solo de la 1.7b). La 1.5 es una copia sin cambios de los ficheros KiCad 6 del [proyecto original de jabadiagm](https://github.com/jabadiagm/MSXgoauldSD_tn20k/tree/main/kicad/v1_smd), con los renders añadidos; sus gerbers están en el repositorio original. En `goauld_1.7_dual` el proyecto KiCad está en el estado 1.7b; la 1.7 tal como se fabricó queda en `gerbers/`, en `Goauld_1.7_DUAL_gerbers.zip` y en su BOM y CPL.
 
 Las huellas van embebidas en los ficheros de KiCad; las bibliotecas locales `Mis_huellas` y `GoauldExt` no se incluyen, así que KiCad avisará de que faltan al abrir el proyecto. Los esquemas de 1.7b y 1.8 no llevan el ZIF (J2) ni la cabecera J3, que solo existen en la placa: no uses «Actualizar PCB desde el esquema» sin añadirlos antes.
 
@@ -28,8 +27,7 @@ La cara superior es donde va el Tang Nano. La cara inferior lleva todos los comp
 
 | Versión | Cara superior (Tang Nano) | Cara inferior (componentes) |
 |---|---|---|
-| **1.5 original** (jabadiagm) | <img src="goauld_1.5_original/render_1.5_top.png" width="200"> | <img src="goauld_1.5_original/render_1.5_bottom.png" width="200"> |
-| **1.6-ZIF**, solo ZIF en el ala | <img src="goauld_1.6_zif/render_top.png" width="200"> | <img src="goauld_1.6_zif/render_bottom.png" width="200"> |
+| **1.5 original** ([jabadiagm](https://github.com/jabadiagm/MSXgoauldSD_tn20k/tree/main/kicad/v1_smd)) | <img src="goauld_1.5_original/render_1.5_top.png" width="200"> | <img src="goauld_1.5_original/render_1.5_bottom.png" width="200"> |
 | **1.7b**, DIP-40 y ZIF en el ala | <img src="goauld_1.7_dual/render_1.7b_top.png" width="200"> | <img src="goauld_1.7_dual/render_1.7b_bottom.png" width="200"> |
 | **1.8N**, ZIF en el lado del USB-C | <img src="goauld_1.8_norte/render_1.8N_top.png" width="200"> | <img src="goauld_1.8_norte/render_1.8N_bottom.png" width="200"> |
 | **1.8S**, ZIF en el lado del HDMI | <img src="goauld_1.8_sur/render_1.8S_top.png" width="200"> | <img src="goauld_1.8_sur/render_1.8S_bottom.png" width="200"> |
@@ -42,7 +40,7 @@ La cara superior es donde va el Tang Nano. La cara inferior lleva todos los comp
 4. **Antes de dar corriente**: continuidad entre el pin 11 del zócalo (+5 V) y el pin 11 de la Goa'uld, y entre el pin 29 (GND) y el pin 29. Si falla, gira la goauldext a la otra orientación y repite.
 5. En modo cable conviene alimentar el Tang por los pads +5V/GND (J3 en las 1.8) con un cable directo desde la fuente del MSX.
 
-Los contactos 17 (NMI) y 25 (BUSRQ) no llegan al Tang, como en la 1.5: en la 1.7 pasan del ZIF al DIP-40 y en la 1.6 y las 1.8 quedan al aire.
+Los contactos 17 (NMI) y 25 (BUSRQ) no llegan al Tang, como en la 1.5: en la 1.7 pasan del ZIF al DIP-40 y en las 1.8 quedan al aire.
 
 ## Montaje en JLCPCB
 
