@@ -9,12 +9,14 @@ Variantes de la placa **MSX Goa'uld SD** (Tang Nano 20K, diseño de [jabadiagm](
 | `goauld_1.5_original` | 1.5 SMD de jabadiagm, sin cambios | 26,7 × 55,3 mm | pines DIP-40 | referencia |
 | `goauld_1.6_zif` | 1.6-ZIF | 35,9 × 55,3 mm | solo ZIF (ala izquierda) | diseño previo, superado por la 1.7 |
 | `goauld_1.7_dual` | 1.7-DUAL y 1.7b | 35,9 × 61,8 mm | DIP-40 y ZIF (ala izquierda) | 1.7 fabricada (sep 2026); 1.7b corrige sus dos defectos, sin fabricar |
-| `goauld_1.8_norte` | 1.8N | 32,1 × 66,1 mm | DIP-40 y ZIF horizontal en el lado del USB-C | propuesta, sin fabricar |
-| `goauld_1.8_sur` | 1.8S | 34,1 × 68,8 mm | DIP-40 y ZIF horizontal en el lado del HDMI | propuesta, sin fabricar |
+| `goauld_1.8_norte` | 1.8N | 32,0 × 66,0 mm | DIP-40 y ZIF horizontal en el lado del USB-C | propuesta, sin fabricar |
+| `goauld_1.8_sur` | 1.8S | 34,0 × 68,7 mm | DIP-40 y ZIF horizontal en el lado del HDMI | propuesta, sin fabricar |
 
 **Defectos de la 1.7 fabricada** (corregidos en 1.7b y 1.8):
 - El contacto GND del ZIF (pin 29) quedó en una isla del plano de masa: por el cable llega +5 V pero no GND. Arreglo en la placa: un hilo desde la vía del contacto 29 (cara superior, ala izquierda) al pad GND.
-- El diodo D1 (MBR130) pierde unos 0,47 V, y el Tang se queda en 4,2 V con el firmware 0.94. En 1.7b y 1.8 se sustituye por un diodo ideal LM66100DCKR (LCSC C2869734) con 1 µF en la entrada.
+- El diodo D1 (MBR130) pierde unos 0,47 V, y el Tang se queda en 4,2 V con el firmware 0.94. En 1.7b y 1.8 se sustituye por un diodo ideal LM66100DCKR (LCSC C2869734) con 1 µF en la entrada. Se mantiene un diodo porque la Tang Nano 20K lleva el USB-C directo a su pin de 5 V: sin él, el USB alimentaría el MSX.
+
+**Consecuencia del diodo ideal** (aviso de jabadiagm): los 74HC reciben las señales del Tang a 3,3 V, y con 4,7-4,9 V de alimentación su nivel alto mínimo pasa de 3,3 V. Por eso en 1.7b y 1.8 U1 y U2 son SN74HCT373PWR (C240801) y U5 es SN74HCT245PWR (C6779), con entradas TTL. U5 va también en HCT para que MREQ, RD y WR no se adelanten respecto a la dirección; el 74AHCT373 no tiene stock en JLCPCB. Además R1, el pull-up de un pin del Tang que no tolera 5 V, va a 3,3 V en lugar de a 5 V.
 
 Las carpetas 1.6 a 1.8 llevan el proyecto KiCad (placa en formato KiCad 10, esquema en formato KiCad 6), el zip de gerbers, la BOM y el CPL para el montaje de JLCPCB (4 capas) y renders de las dos caras (en la 1.7, solo de la 1.7b). La 1.5 es el proyecto original de jabadiagm en KiCad 6, sin salidas de fabricación. En `goauld_1.7_dual` el proyecto KiCad está en el estado 1.7b; la 1.7 tal como se fabricó queda en `gerbers/`, en `Goauld_1.7_DUAL_gerbers.zip` y en su BOM y CPL.
 
