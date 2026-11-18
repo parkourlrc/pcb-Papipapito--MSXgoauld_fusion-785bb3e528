@@ -1,0 +1,249 @@
+(footprint "ESP-01_Socket"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "2x4 female header (8.5 mm) for an ESP-01 / ESP-01S module lying flat over the board. Pads as RF_Module:ESP-01 (pad 1 = GND, row 1-4 = GND IO2 IO0 RXD, row 5-8 = TXD EN RST VCC); drills 1.1 mm (as the EasyEDA footprint of LCSC C2977588), 1.7 mm pads. Courtyard covers only the socket: the module body (shown on F.Fab) sits 11 mm above the board.")
+	(tags "esp-01 esp-01s socket wifi")
+	(property "Reference" "REF**"
+		(at -2.1 4.9 180)
+		(layer "F.SilkS")
+		(uuid "5403ceab-1a21-46d6-8e98-7e19c02bfecf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ESP-01S"
+		(at 3.81 6 0)
+		(layer "F.Fab")
+		(uuid "ee25b847-ee9f-4a39-96b2-9639d6dc32df")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "3699e27a-4e5e-42d3-b21a-a7b4fe6e5e5c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ebd9a931-0697-4487-ba21-71737a8840e3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC" "C2977588"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "425a333e-628d-44d1-82f6-dd339d5fe931")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.52 -1.52)
+		(end 9.14 4.06)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7172f396-904b-4576-8867-7819c7483d49")
+	)
+	(fp_line
+		(start -3.61 -20.77)
+		(end -3.61 -17.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c3214839-55f3-48af-870a-816d789e298a")
+	)
+	(fp_line
+		(start -3.61 -20.77)
+		(end -0.5 -20.77)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0faac391-04d1-4f83-9217-5dba7ca694f9")
+	)
+	(fp_line
+		(start 11.01 -20.77)
+		(end 7.9 -20.77)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b978b0b0-c93e-4b0c-aeea-5714b67411d8")
+	)
+	(fp_line
+		(start 11.01 -20.77)
+		(end 11.01 -17.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "10669e79-3408-45eb-80fc-3786ba6b7823")
+	)
+	(fp_rect
+		(start -3.61 -20.77)
+		(end 11.01 4.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1d8ad881-d7a2-4646-b2a2-558e9ff86716")
+	)
+	(fp_poly
+		(pts
+			(xy -0.5 -2.6) (xy 0.5 -2.6) (xy 0 -1.6)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "c8ba92de-f7d2-44bb-bbbd-6f93f4b78335")
+	)
+	(fp_text user "ESP-01S"
+		(at 3.7 -19.4 0)
+		(layer "F.Fab")
+		(uuid "cf20be41-ce3d-498a-a455-dadcfd672732")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "antenna"
+		(at 3.7 -18.2 0)
+		(layer "F.Fab")
+		(uuid "2460b021-07ee-4ccf-ba4a-9ce016d1b4c9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9dc60930-1e25-4d8b-b10d-8d60b7ac046b")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f51b0afc-9fe0-4faf-a09c-35cab4c873b3")
+	)
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "adba139c-93da-40be-92d8-c4798f2940f8")
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0f86b28d-c501-4397-8105-68c90c210c27")
+	)
+	(pad "5" thru_hole circle
+		(at 0 2.54)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cfd6e089-3451-4cd6-b37b-b5a27f100db4")
+	)
+	(pad "6" thru_hole circle
+		(at 2.54 2.54)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b42d9cf5-2c8c-4ea8-8db5-35c8913c1b96")
+	)
+	(pad "7" thru_hole circle
+		(at 5.08 2.54)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b92add95-12ff-47fe-b50c-7081a17d08aa")
+	)
+	(pad "8" thru_hole circle
+		(at 7.62 2.54)
+		(size 1.7 1.7)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cd70f653-031f-47c9-b9b1-d88e6b0cf1f3")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libs/3d/esp01_socket.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/../libs/3d/esp01_mock.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

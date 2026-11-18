@@ -1,0 +1,12 @@
+(version 1)
+(rule "Tang sobre el DIP-40 (por diseno)"
+  (severity ignore)
+  (condition "A.Reference == 'U6' && B.Reference == 'J1'")
+  (constraint courtyard_clearance (min 0mm)))
+(rule "PTH del DIP-40 bajo el Tang (por diseno)"
+  (severity ignore)
+  (condition "(A.Reference == 'U6' && B.Reference == 'J1') || (A.Reference == 'J1' && B.Reference == 'U6')")
+  (constraint physical_hole_clearance (min 0mm)))
+(rule "UART nuevas: pistas y vias a 0,15 mm (las zonas mantienen su holgura de 0,2)"
+  (condition "A.NetClass == 'UART' && (A.Type == 'Track' || A.Type == 'Via') && B.Type != 'Zone'")
+  (constraint clearance (min 0.15mm)))
